@@ -1,726 +1,244 @@
-const yearNode = document.querySelector(".footer p");
-if (yearNode) {
-  yearNode.textContent = `© ${new Date().getFullYear()} fuyun_tools`;
-}
+/* fuyun_tools — 官网脚本
+   1) 中英切换（?lang / localStorage / 浏览器语言）
+   2) 导航滚动描边
+   3) 克制的滚动淡入
+*/
 
-for (const anchor of document.querySelectorAll('a[href^="#"]')) {
-  anchor.addEventListener("click", (event) => {
-    const targetId = anchor.getAttribute("href");
-    if (!targetId || targetId === "#") return;
-    const target = document.querySelector(targetId);
-    if (!target) return;
-    event.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-const lightbox = document.querySelector("#lightbox");
-const lightboxImage = document.querySelector(".lightbox-image");
-const lightboxClose = document.querySelector(".lightbox-close");
-const backToTopButton = document.querySelector(".back-to-top");
-
-const openLightbox = (src, alt) => {
-  if (!lightbox || !lightboxImage) return;
-  lightboxImage.src = src;
-  lightboxImage.alt = alt || "";
-  lightbox.classList.add("is-open");
-  lightbox.setAttribute("aria-hidden", "false");
-};
-
-const closeLightbox = () => {
-  if (!lightbox || !lightboxImage) return;
-  lightbox.classList.remove("is-open");
-  lightbox.setAttribute("aria-hidden", "true");
-  lightboxImage.src = "";
-};
-
-for (const trigger of document.querySelectorAll(".shot-trigger")) {
-  trigger.addEventListener("click", () => {
-    const src = trigger.getAttribute("data-lightbox-src");
-    const alt = trigger.getAttribute("data-lightbox-alt");
-    if (!src) return;
-    openLightbox(src, alt);
-  });
-}
-
-if (lightbox) {
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
-}
-
-if (lightboxClose) {
-  lightboxClose.addEventListener("click", closeLightbox);
-}
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-});
-
-const updateBackToTopVisibility = () => {
-  if (!backToTopButton) return;
-  const visible = window.scrollY > 380;
-  backToTopButton.classList.toggle("is-visible", visible);
-};
-
-if (backToTopButton) {
-  backToTopButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-  window.addEventListener("scroll", updateBackToTopVisibility, {
-    passive: true,
-  });
-  updateBackToTopVisibility();
-}
-
-const LANG_STORAGE_KEY = "fuyun_tools_site_lang";
-const langButtons = document.querySelectorAll(".lang-btn");
-const releaseButtons = document.querySelectorAll(".js-latest-exe");
-const releaseVersionNodes = document.querySelectorAll(".js-latest-version");
-const versionLabelNodes = document.querySelectorAll(".js-version-label");
-const i18nTextNodes = document.querySelectorAll("[data-i18n]");
-const i18nAriaNodes = document.querySelectorAll("[data-i18n-aria-label]");
-const i18nAltNodes = document.querySelectorAll("[data-i18n-alt]");
-const lightboxAltTriggers = document.querySelectorAll(".shot-trigger");
-
-const i18nMap = {
+const I18N = {
   zh: {
-    nav_features: "功能",
-    nav_usage: "使用",
-    nav_gallery: "界面",
-    nav_architecture: "架构",
-    github_repo_label: "GitHub 仓库",
-    hero_badge: "Windows AI 划词 + 截图标注录屏 OCR + 剪贴板管理 + 应用启动器 + 文档管理",
-    hero_title: "把剪贴板、截图标注、录屏音频、AI 划词、应用启动与文档管理，整合为一个高效的桌面工具箱",
-    hero_desc:
-      "fuyun_tools 常驻系统托盘，通过统一快捷键管理文字/图片剪贴板历史、截图标注与 OCR、屏幕录制与音频采集、AI 划词翻译/解释、应用快速启动与文档管理，是 Windows 上一站式效率工具箱。",
-    view_source: "查看源码",
-    meta_stack: "技术栈：Vue 3 + Element Plus + Tauri 2 + Rust",
-    meta_ai_sdk: "AI SDK：async-openai（OpenAI 兼容）",
-    latest_version_label: "当前最新版本：",
-    logo_showcase_title: "品牌图标",
-    logo_showcase_desc: "统一用于网站 Logo、分享卡片与应用识别",
-    logo_alt: "fuyun_tools 品牌图标",
-    core_title: "核心能力",
-    core_1: "文本剪贴板自动记录、去重、搜索、分类、回填",
-    core_2: "图片剪贴板缩略图管理、双击回填、全屏预览、磁盘限额",
-    core_3: "Windows 划词工具栏支持翻译 / 解释 / 复制 / 自定义提示词 / 网页搜索",
-    core_screenshot: "Windows 截图标注工具：框选/圆形/箭头/文字/画笔/马赛克/取色器，支持长截图与固定到屏幕",
-    core_7:
-      "Windows 录屏胶囊支持开始/暂停/恢复/停止，系统音频+麦克风采集，按键说话",
-    core_6: "Windows 固定图片窗口右键 OCR 识别，双引擎（Windows 原生 + PaddleOCR）离线运行",
-    core_launcher: "Windows 应用启动器（Alt+Q）：扫描开始菜单，模糊搜索快速启动",
-    core_docs: "Windows 文档管理器（Ctrl+Shift+D）+ 桌面小部件：索引/仓库双模式、FTS5 全文搜索、系统文件图标、拖拽导入",
-    core_4: "支持 DeepSeek、通义千问、小米 Mimo 与自定义 OpenAI 兼容服务，API Key 本地加密",
-    core_backup: "数据备份与恢复：设置/历史/图片一键导出，支持自动备份与回滚",
-    core_system: "全局热键、托盘菜单、开机自启、中英双语国际化、应用更新、系统诊断",
-    features_title: "功能模块",
-    feature_1_title: "剪贴板管理",
-    feature_1_desc:
-      "自动去重记录文本历史，支持分类、固定、容量保护，键盘方向键与鼠标双路径交互回填。",
-    feature_2_title: "图片剪贴板",
-    feature_2_desc:
-      "自动捕获图片历史，异步缩略图加载，磁盘配额管理，支持分类、标记与全屏预览。",
-    feature_3_title: "AI 划词助手",
-    feature_3_desc:
-      "Windows 下监听文本选择与鼠标事件，自动弹出工具栏，支持翻译/解释/复制/自定义提示词与网页搜索，流式输出。",
-    feature_screenshot_title: "截图标注",
-    feature_screenshot_desc:
-      "区域截图与自动窗口检测，提供框选/圆形/箭头/文字/画笔/马赛克/取色器等标注工具，支持撤销重做、长截图与固定到屏幕。",
-    feature_7_title: "图片 OCR",
-    feature_7_desc:
-      "固定图片窗口右键触发 OCR 识别，双引擎（Windows 原生 + PaddleOCR）离线运行，结果在独立文本窗口展示。",
-    feature_8_title: "录屏与音频采集",
-    feature_8_desc:
-      "录屏胶囊支持开始/暂停/恢复/停止，支持系统音频与麦克风设备选择，按键说话，可配置帧率与码率参数，ffmpeg 按需下载。",
-    feature_launcher_title: "应用启动器",
-    feature_launcher_desc:
-      "扫描开始菜单快捷方式，支持模糊搜索、分类管理、自定义命令，键盘导航快速启动应用（Alt+Q）。",
-    feature_docs_title: "文档管理器",
-    feature_docs_desc:
-      "索引与仓库双模式管理文件，FTS5 全文搜索，系统文件图标自动提取，桌面小组件支持拖拽即导、常驻桌面使用（Ctrl+Shift+D）。",
-    feature_4_title: "AI 服务配置",
-    feature_4_desc:
-      "内置 DeepSeek、通义千问、小米 Mimo 提供商，支持自定义 OpenAI 兼容服务，API Key 本地加密保存，提供连接测试。",
-    feature_backup_title: "备份与诊断",
-    feature_backup_desc:
-      "设置/历史/图片一键导出与恢复，支持自动备份与回滚保护；内置系统诊断面板监控存储、依赖与性能状态。",
-    feature_5_title: "系统集成",
-    feature_5_desc:
-      "应用常驻托盘，支持 6 组全局热键，具备开机自启、自动更新、主题切换（暗色/亮色/护眼），零数据上传，OCR 完全离线。",
-    usage_title: "软件使用流程",
-    usage_1_title: "基础配置与启动",
-    usage_1_desc: "启动后常驻托盘，建议首先进入设置配置 AI 服务与 API Key、调整各类历史上限与快捷键设置。",
-    usage_2_title: "文本与图片剪贴板",
-    usage_2_desc: "使用 Ctrl+Shift+Z / Ctrl+Shift+X 快速唤出文字/图片窗口，通过方向键、回车或双击回填到当前焦点应用。",
-    usage_3_title: "AI 划词助手",
-    usage_3_desc: "Windows 任意应用中选中文本自动弹出工具栏，支持一键翻译、解释、复制及自定义提示词流式结果展示。",
-    usage_4_title: "截图标注与 OCR",
-    usage_4_desc: "使用 Ctrl+Shift+S 区域截图，通过标注工具编辑后复制/保存/固定到屏幕，在固定窗口右键触发 OCR 文字识别。",
-    usage_5_title: "录屏与音频采集",
-    usage_5_desc: "进入设置启用录屏后通过录屏胶囊开始录制（Alt+R）；首次自动检查并按需下载 ffmpeg，支持按键说话控制麦克风。",
-    usage_launcher_title: "应用启动器",
-    usage_launcher_desc: "使用 Alt+Q 唤出启动器，输入关键词模糊匹配应用名称，回车快速启动；支持分类管理与自定义命令。",
-    usage_docs_title: "文档管理器",
-    usage_docs_desc: "使用 Ctrl+Shift+D 打开文档管理器主窗口，或在设置中开启桌面小组件常驻使用。拖拽导入文件，按分类整理，FTS5 全文搜索快速定位，支持导入撤销与孤儿检测。",
-    usage_backup_title: "数据备份与恢复",
-    usage_backup_desc: "在设置中手动导出备份包，或开启自动备份按日/周/月定期执行；支持合并/覆写两种恢复策略与回滚保护。",
-    gallery_title: "界面预览",
-    gallery_desc: "以下为软件真实界面截图，展示核心工作流与窗口体验。",
-    gallery_1: "文本剪贴板窗口",
-    gallery_2: "图片历史管理",
-    gallery_3: "大图预览模式",
-    gallery_4: "划词工具栏",
-    gallery_5: "AI 结果窗口",
-    gallery_6: "设置页（AI 配置）",
-    gallery_7: "应用启动器",
-    gallery_8: "启动器分类管理",
-    gallery_9: "文档管理器",
-    gallery_10: "文档导入管理",
-    arch_title: "实现架构",
-    arch_1_title: "前端层",
-    arch_1_desc:
-      "多页面 Vue 结构分别承载剪贴板、图片管理、截图编辑、录屏胶囊、启动器、文档管理、设置、划词工具栏与结果窗口。",
-    arch_2_title: "Tauri 运行层",
-    arch_2_desc:
-      "Rust 侧统一管理全局快捷键、托盘菜单、窗口行为、插件能力与状态同步。",
-    arch_3_title: "业务服务层",
-    arch_3_desc:
-      "拆分为 clipboard / image_clipboard / ai / screenshot / recording / launcher / document / backup / diagnostic 服务，涵盖历史监听、流式 AI、截图标注、录屏采集与数据备份。",
-    arch_4_title: "Windows 扩展特性",
-    arch_4_desc:
-      "通过全局鼠标/键盘 Hook 与文本选择引擎，驱动划词工具栏与截图取色器等交互，结合 WASAPI/WGC 实现系统级音频与录屏采集。",
-    cta_title: "开始使用 fuyun_tools",
-    cta_desc:
-      "下载发布包，首次运行后自动生成配置。在设置中配置 AI 模型与 API Key 即可开始 AI 划词，同时启用截图、录屏、启动器与文档管理等模块。",
-    view_guide: "查看使用说明",
-    github_repo: "GitHub 仓库",
-    back_to_top_label: "回到顶部",
-    close_preview: "关闭预览",
-    download_latest_exe: "下载最新版（Windows .exe）",
-    version_loading: "加载中...",
-    gallery_alt_1: "fuyun_tools 文本剪贴板窗口",
-    gallery_alt_2: "fuyun_tools 图片剪贴板列表",
-    gallery_alt_3: "fuyun_tools 图片全屏预览",
-    gallery_alt_4: "fuyun_tools 划词工具栏",
-    gallery_alt_5: "fuyun_tools AI 结果窗口",
-    gallery_alt_6: "fuyun_tools 设置页面",
-    gallery_alt_7: "fuyun_tools 应用启动器",
-    gallery_alt_8: "fuyun_tools 启动器分类管理",
-    gallery_alt_9: "fuyun_tools 文档管理器",
-    gallery_alt_10: "fuyun_tools 文档导入管理",
-    doc_title: "fuyun_tools - Windows AI划词 · 截图OCR · 剪贴板管理 · 录屏 · 效率工具",
-    doc_desc:
-      "fuyun_tools 是一款集剪贴板历史管理、截图标注与录屏、图片 OCR、Windows AI 划词、应用启动器与文档管理于一体的桌面效率工具。",
-    og_desc:
-      "统一管理文字与图片剪贴板，在 Windows 上实现 AI 划词翻译、截图标注、录屏音频采集、应用启动器、文档管理与图片 OCR 识别。",
+    nav_features: '能力',
+    nav_interface: '界面',
+    nav_shortcuts: '快捷键',
+    nav_specs: '规格',
+    nav_download: '下载',
+
+    hero_eyebrow: 'Windows 10 / 11 · 本地优先 · GPL-2.0',
+    hero_title: '把 Windows 变成<br>一台键盘优先的机器',
+    hero_lede: '七个高频动作，一套快捷键。剪贴板、AI 划词、截图 OCR、录屏、投屏、启动器、文档管理——收进一个 30 MB 的托盘应用。',
+    hero_download: '下载 Windows 版',
+    hero_source: '查看源码',
+    hero_meta: '30 MB · 无需账号 · 数据不出本机 · 覆盖安装保留配置',
+    hero_caption: '设置中心 · 三栏结构，所有能力一屏可达',
+
+    why_title: '为什么用它',
+    why_1_title: '一次按键，而不是七次点击',
+    why_1_desc: '每个能力都有全局快捷键，从任何窗口直接唤起，手指不用离开键盘。',
+    why_2_title: '全部本地，没有账号',
+    why_2_desc: '剪贴板、文档索引、OCR 都在本机处理。不注册、不订阅、不上传。',
+    why_3_title: '按需启用，不打扰系统',
+    why_3_desc: '功能默认关闭，用哪个开哪个；关掉的入口不会占用快捷键或后台资源。',
+
+    cap_title: '七项能力',
+    cap_1_title: '文字剪贴板',
+    cap_1_desc: '三层去重、分类置顶、容量保护。选中条目按 T 翻译、E 解释，结果可一键回写。',
+    cap_2_title: '图片剪贴板',
+    cap_2_desc: '异步缩略图、磁盘配额、全屏预览，拖拽即可批量导入。',
+    cap_3_title: '截图与 OCR',
+    cap_3_desc: '区域 / 长截图、几何标注与马赛克、取色器，双引擎离线 OCR。',
+    cap_4_title: '屏幕录制',
+    cap_4_desc: 'WGC 采集 + WASAPI 音轨，多显示器选择，悬浮胶囊随时暂停。',
+    cap_5_title: '手机投屏',
+    cap_5_kbd: '设置开启',
+    cap_5_desc: 'USB 或 WiFi 直连，反向控制、独立应用投屏、息屏投屏。',
+    cap_6_title: '应用启动器',
+    cap_6_desc: '全盘扫描 + 模糊搜索，回车即开；支持自定义命令与分类。',
+    cap_7_title: '文档管理',
+    cap_7_desc: '索引与仓库双模式，FTS5 全文检索，标签治理与批量打标。',
+    cap_more_kbd: '还有',
+    cap_more_title: '备份、主题、自定义命令',
+    cap_more_desc: '设置与历史可整体导出恢复；深浅主题跟随系统；启动器支持自定义命令。',
+
+    ui_title: '界面',
+    ui_lede: '所有窗口共用一套视觉语言：中性灰阶、1px 发丝线、墨色主按钮。没有毛玻璃，没有渐变。',
+    ui_caption: '设置项行式排布：标签在左，控件右对齐，说明写在标签下方',
+    ui_d1_title: '深浅两套主题',
+    ui_d1_desc: '跟随系统或手动固定；切换即时生效，不需要重启任何窗口。',
+    ui_d2_title: '键盘可达',
+    ui_d2_desc: '统一的焦点环、完整的 Tab 顺序，所有操作都能只用键盘完成。',
+
+    sc_title: '快捷键',
+    sc_lede: '默认值如下，全部可以在设置中重新绑定。',
+    sc_1: '文字剪贴板',
+    sc_2: '图片剪贴板',
+    sc_3: '截图与标注',
+    sc_4: '文档管理',
+    sc_5: '开始 / 停止录屏',
+    sc_6: '应用启动器',
+
+    spec_title: '规格',
+    spec_os_k: '系统',
+    spec_os_v: 'Windows 10 1809+ / Windows 11（64 位）',
+    spec_size_k: '安装体积',
+    spec_size_v: '安装包 31 MB，安装后约 120 MB（含 OCR 模型）',
+    spec_stack_k: '技术栈',
+    spec_data_k: '数据位置',
+    spec_data_v: '全部保存在本机；覆盖安装与升级不会清除历史',
+    spec_net_k: '联网行为',
+    spec_net_v: '仅在你主动使用 AI 或检查更新时联网',
+    spec_license_k: '许可',
+
+    cta_title: '现在下载',
+    cta_desc: '免费开源，无广告、无账号、无订阅。',
+    cta_download: '下载 Windows 版',
+    cta_gitee: 'Gitee 镜像',
+
+    footer_releases: '版本记录',
+    footer_issues: '问题反馈',
+    footer_video: '演示视频'
   },
+
   en: {
-    nav_features: "Features",
-    nav_usage: "Workflow",
-    nav_gallery: "Screenshots",
-    nav_architecture: "Architecture",
-    github_repo_label: "GitHub Repository",
-    hero_badge:
-      "Windows AI Text Selection + Screenshot Annotate Record OCR + Clipboard + App Launcher + Doc Manager",
-    hero_title:
-      "Clipboard, Screenshot Annotation, Screen Recording, AI Selection, App Launcher & Doc Manager — All in One Desktop Toolkit",
-    hero_desc:
-      "fuyun_tools runs in the system tray, unifying text/image clipboard history, screenshot annotation & OCR, screen recording with audio, AI-powered selection translate/explain, app launcher, and document management — a complete Windows productivity toolbox.",
-    view_source: "View Source",
-    meta_stack: "Stack: Vue 3 + Element Plus + Tauri 2 + Rust",
-    meta_ai_sdk: "AI SDK: async-openai (OpenAI compatible)",
-    latest_version_label: "Latest Version: ",
-    logo_showcase_title: "Brand Icon",
-    logo_showcase_desc:
-      "Used consistently in site logo, share cards, and product identity",
-    logo_alt: "fuyun_tools brand icon",
-    core_title: "Core Capabilities",
-    core_1: "Auto capture, dedup, search, categorize, and refill text clipboard items",
-    core_2:
-      "Image clipboard thumbnails, double-click refill, fullscreen preview, disk quota",
-    core_3: "Windows selection toolbar for translate / explain / copy / custom prompts / web search",
-    core_screenshot: "Windows screenshot annotation: rectangle/circle/arrow/text/brush/mosaic/color picker, long screenshot & pin to screen",
-    core_7:
-      "Windows recording capsule: start/pause/resume/stop, system audio + microphone capture, push-to-talk",
-    core_6: "Windows image window right-click OCR, dual-engine (Windows Native + PaddleOCR) fully offline",
-    core_launcher: "Windows app launcher (Alt+Q): scan Start Menu, fuzzy search, quick launch",
-    core_docs: "Windows document manager (Ctrl+Shift+D) + desktop widget: index/repo dual mode, FTS5 search, system file icons, drag-and-drop import",
-    core_4:
-      "DeepSeek, Qwen, Xiaomi Mimo, and custom OpenAI-compatible providers, API Key encrypted locally",
-    core_backup: "Data backup & restore: one-click export settings/history/images, auto-backup with rollback",
-    core_system: "Global hotkeys, tray menu, auto-start, bilingual i18n (zh-CN/EN), auto-update, system diagnostics",
-    features_title: "Feature Modules",
-    feature_1_title: "Clipboard Manager",
-    feature_1_desc:
-      "Auto dedup text history with categories, pinning, capacity protection, and keyboard/mouse refill to focused apps.",
-    feature_2_title: "Image Clipboard",
-    feature_2_desc:
-      "Auto capture image history with async thumbnails, disk quota, categories, tags, and fullscreen preview.",
-    feature_3_title: "AI Selection Assistant",
-    feature_3_desc:
-      "On Windows, listens to text selection and mouse events, then pops a toolbar offering translate/explain/copy/custom prompts and web search with streaming output.",
-    feature_screenshot_title: "Screenshot Annotation",
-    feature_screenshot_desc:
-      "Region capture with smart window detection. Annotate with rectangle/circle/arrow/text/brush/mosaic/color picker. Undo/redo, long screenshot, and pin to screen.",
-    feature_7_title: "Image OCR",
-    feature_7_desc:
-      "Right-click on pinned image to trigger OCR with dual engines (Windows Native + PaddleOCR), running fully offline. Results shown in a standalone window.",
-    feature_8_title: "Screen Recording + Audio",
-    feature_8_desc:
-      "Recording capsule with start/pause/resume/stop, system + microphone audio, push-to-talk, configurable FPS/bitrate. ffmpeg downloaded on demand.",
-    feature_launcher_title: "App Launcher",
-    feature_launcher_desc:
-      "Scans Start Menu shortcuts, fuzzy search, category management, custom commands. Keyboard navigation for quick app launch (Alt+Q).",
-    feature_docs_title: "Document Manager",
-    feature_docs_desc:
-      "Index & repository dual mode with FTS5 full-text search. Auto-extracts system file icons. Desktop widget for always-on drag-and-drop import (Ctrl+Shift+D).",
-    feature_4_title: "AI Provider Config",
-    feature_4_desc:
-      "Built-in DeepSeek, Qwen, Xiaomi Mimo providers plus custom OpenAI-compatible services. API keys encrypted locally with connection testing.",
-    feature_backup_title: "Backup & Diagnostics",
-    feature_backup_desc:
-      "One-click export/restore of settings, history & images with auto-backup and rollback protection. Built-in diagnostics panel for storage, dependencies & performance.",
-    feature_5_title: "System Integration",
-    feature_5_desc:
-      "Tray-resident with 6 global hotkeys, auto-start, auto-update, theme switching (dark/light/eye-care), zero data collection, fully offline OCR.",
-    usage_title: "Usage Flow",
-    usage_1_title: "Basic Config & Launch",
-    usage_1_desc:
-      "Runs in tray after launch. Configure AI provider and API key in settings first, then adjust history limits and shortcuts as needed.",
-    usage_2_title: "Text & Image Clipboard",
-    usage_2_desc:
-      "Use Ctrl+Shift+Z / Ctrl+Shift+X to quick open text/image windows. Refill to focused app via arrow keys, Enter or double-click.",
-    usage_3_title: "AI Selection Assistant",
-    usage_3_desc:
-      "Select text in any Windows app to auto-pop toolbar, supporting one-click translate, explain, copy and custom prompt streaming results.",
-    usage_4_title: "Screenshot Annotation & OCR",
-    usage_4_desc:
-      "Use Ctrl+Shift+S for region screenshot, edit with annotation tools, then copy/save/pin to screen. Right-click on pinned window for OCR text extraction.",
-    usage_5_title: "Screen Recording + Audio",
-    usage_5_desc:
-      "Enable recording in settings, then start from the recording capsule (Alt+R); auto-checks and downloads ffmpeg on first use. Push-to-talk for microphone control.",
-    usage_launcher_title: "App Launcher",
-    usage_launcher_desc:
-      "Press Alt+Q to open launcher, type to fuzzy-search apps by name, Enter to launch. Supports category management and custom commands.",
-    usage_docs_title: "Document Manager",
-    usage_docs_desc:
-      "Press Ctrl+Shift+D to open the manager, or enable the desktop widget in settings for always-on access. Drag-drop files to import, organize by category, FTS5 search, import undo & orphan detection.",
-    usage_backup_title: "Backup & Restore",
-    usage_backup_desc:
-      "Manually export a backup package from settings, or enable scheduled auto-backup (daily/weekly/monthly). Supports merge/overwrite strategies with rollback protection.",
-    gallery_title: "UI Preview",
-    gallery_desc: "Real screenshots of the product workflow and core windows.",
-    gallery_1: "Text Clipboard Window",
-    gallery_2: "Image History Management",
-    gallery_3: "Fullscreen Preview",
-    gallery_4: "Selection Toolbar",
-    gallery_5: "AI Result Window",
-    gallery_6: "Settings (AI Config)",
-    gallery_7: "App Launcher",
-    gallery_8: "Launcher Category Management",
-    gallery_9: "Document Manager",
-    gallery_10: "Document Import Management",
-    arch_title: "Architecture",
-    arch_1_title: "Frontend Layer",
-    arch_1_desc:
-      "Multi-page Vue windows for clipboard, image manager, screenshot editor, recording capsule, launcher, document manager, settings, toolbar, and result display.",
-    arch_2_title: "Tauri Runtime",
-    arch_2_desc:
-      "Rust layer handles global shortcuts, tray menu, window behavior, plugins, and state sync.",
-    arch_3_title: "Service Layer",
-    arch_3_desc:
-      "Split into clipboard / image_clipboard / ai / screenshot / recording / launcher / document / backup / diagnostic services for history listeners, streaming AI, annotation, capture, and data backup.",
-    arch_4_title: "Windows Extensions",
-    arch_4_desc:
-      "Global mouse/keyboard hooks and text selection engine drive the toolbar and screenshot workflows, leveraging WASAPI/WGC for system-level audio and screen capture.",
-    cta_title: "Get Started with fuyun_tools",
-    cta_desc:
-      "Download the release package. Settings are generated on first run. Configure AI model and API key to start AI selection, and enable screenshot, recording, launcher, and document manager modules.",
-    view_guide: "View Guide",
-    github_repo: "GitHub Repository",
-    back_to_top_label: "Back to top",
-    close_preview: "Close Preview",
-    download_latest_exe: "Download Latest (Windows .exe)",
-    version_loading: "Loading...",
-    gallery_alt_1: "fuyun_tools text clipboard window",
-    gallery_alt_2: "fuyun_tools image clipboard list",
-    gallery_alt_3: "fuyun_tools image fullscreen preview",
-    gallery_alt_4: "fuyun_tools selection toolbar",
-    gallery_alt_5: "fuyun_tools AI result window",
-    gallery_alt_6: "fuyun_tools settings page",
-    gallery_alt_7: "fuyun_tools app launcher",
-    gallery_alt_8: "fuyun_tools launcher category management",
-    gallery_alt_9: "fuyun_tools document manager",
-    gallery_alt_10: "fuyun_tools document import management",
-    doc_title: "fuyun_tools - Windows AI Selection · Screenshot OCR · Clipboard Manager · Recorder",
-    doc_desc:
-      "fuyun_tools is a desktop productivity tool combining clipboard history, screenshot annotation, screen recording, image OCR, AI text selection, app launcher, and document management.",
-    og_desc:
-      "Manage text and image clipboard, run AI selection, screenshot annotation with OCR, screen recording with audio, app launcher, and document management on Windows.",
-  },
-};
+    nav_features: 'Capabilities',
+    nav_interface: 'Interface',
+    nav_shortcuts: 'Shortcuts',
+    nav_specs: 'Specs',
+    nav_download: 'Download',
 
-const SITE_BASE_URL = window.location.origin + window.location.pathname;
-let currentLang = "zh";
-let latestReleaseState = {
-  tagName: "",
-  publishedAt: "",
-  exeUrl: "",
-};
+    hero_eyebrow: 'Windows 10 / 11 · Local-first · GPL-2.0',
+    hero_title: 'Turn Windows into<br>a keyboard-first machine',
+    hero_lede: 'Seven high-frequency actions, one set of shortcuts. Clipboard, AI selection, screenshot OCR, recording, mirroring, launcher and documents — in a 30 MB tray app.',
+    hero_download: 'Download for Windows',
+    hero_source: 'View source',
+    hero_meta: '30 MB · No account · Data stays local · Upgrades keep your settings',
+    hero_caption: 'Settings · three columns, every capability one shortcut away',
 
-const getText = (key) => i18nMap[currentLang]?.[key] || i18nMap.zh[key] || key;
-const buildLanguageUrl = (lang) => `${SITE_BASE_URL}?lang=${lang}`;
+    why_title: 'Why it exists',
+    why_1_title: 'One key, not seven clicks',
+    why_1_desc: 'Every capability has a global shortcut. Call it from any window without leaving the keyboard.',
+    why_2_title: 'All local, no account',
+    why_2_desc: 'Clipboard, document index and OCR run on your machine. No sign-up, no subscription, no upload.',
+    why_3_title: 'Off until you need it',
+    why_3_desc: 'Features are opt-in. Disabled entries never take a shortcut or a background process.',
 
-const syncSeoLanguageUrls = () => {
-  const canonical = document.querySelector('link[rel="canonical"]');
-  const alternateZh = document.querySelector(
-    'link[rel="alternate"][hreflang="zh-CN"]',
-  );
-  const alternateEn = document.querySelector(
-    'link[rel="alternate"][hreflang="en"]',
-  );
-  const ogUrlMeta = document.querySelector('meta[property="og:url"]');
-  const ogLocaleMeta = document.querySelector('meta[property="og:locale"]');
-  const targetUrl = buildLanguageUrl(currentLang);
-  if (canonical) canonical.setAttribute("href", targetUrl);
-  if (alternateZh) alternateZh.setAttribute("href", buildLanguageUrl("zh"));
-  if (alternateEn) alternateEn.setAttribute("href", buildLanguageUrl("en"));
-  if (ogUrlMeta) ogUrlMeta.setAttribute("content", targetUrl);
-  if (ogLocaleMeta)
-    ogLocaleMeta.setAttribute(
-      "content",
-      currentLang === "en" ? "en_US" : "zh_CN",
-    );
-};
+    cap_title: 'Seven capabilities',
+    cap_1_title: 'Text clipboard',
+    cap_1_desc: 'Layered dedupe, pinning and quota protection. Press T to translate or E to explain, then write the result back.',
+    cap_2_title: 'Image clipboard',
+    cap_2_desc: 'Async thumbnails, disk quota, full-screen preview, drag to import in bulk.',
+    cap_3_title: 'Screenshot & OCR',
+    cap_3_desc: 'Region or long capture, shapes and mosaic, color picker, dual offline OCR engines.',
+    cap_4_title: 'Screen recording',
+    cap_4_desc: 'WGC capture with WASAPI audio, monitor selection, a floating capsule to pause anytime.',
+    cap_5_title: 'Phone mirroring',
+    cap_5_kbd: 'Enable in settings',
+    cap_5_desc: 'Connect over USB or WiFi with reverse control, per-app mirroring and screen-off mode.',
+    cap_6_title: 'App launcher',
+    cap_6_desc: 'Full-disk scan and fuzzy search; hit Enter to launch. Custom commands and groups.',
+    cap_7_title: 'Documents',
+    cap_7_desc: 'Index and repository modes, FTS5 full-text search, tags and bulk labelling.',
+    cap_more_kbd: 'Also',
+    cap_more_title: 'Backups, themes, custom commands',
+    cap_more_desc: 'Export and restore settings with history, follow the system theme, and extend the launcher with your own commands.',
 
-const applyLanguage = () => {
-  document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
-  for (const node of i18nTextNodes) {
-    const key = node.getAttribute("data-i18n");
-    if (!key) continue;
-    node.textContent = getText(key);
+    ui_title: 'Interface',
+    ui_lede: 'Every window shares one visual language: neutral grays, 1px hairlines, ink primary buttons. No frosted glass, no gradients.',
+    ui_caption: 'Settings rows: label on the left, control aligned right, hint under the label',
+    ui_d1_title: 'Light and dark',
+    ui_d1_desc: 'Follow the system or pin a theme; it applies instantly without restarting any window.',
+    ui_d2_title: 'Keyboard reachable',
+    ui_d2_desc: 'One focus ring, a complete tab order — everything can be done without a mouse.',
+
+    sc_title: 'Shortcuts',
+    sc_lede: 'Defaults below. All of them are rebindable in settings.',
+    sc_1: 'Text clipboard',
+    sc_2: 'Image clipboard',
+    sc_3: 'Screenshot & annotate',
+    sc_4: 'Documents',
+    sc_5: 'Start / stop recording',
+    sc_6: 'App launcher',
+
+    spec_title: 'Specs',
+    spec_os_k: 'System',
+    spec_os_v: 'Windows 10 1809+ / Windows 11 (64-bit)',
+    spec_size_k: 'Size',
+    spec_size_v: '31 MB installer, about 120 MB installed (with OCR models)',
+    spec_stack_k: 'Stack',
+    spec_data_k: 'Data',
+    spec_data_v: 'Everything stays on this machine; upgrades keep your history',
+    spec_net_k: 'Network',
+    spec_net_v: 'Only when you use AI or check for updates',
+    spec_license_k: 'License',
+
+    cta_title: 'Download',
+    cta_desc: 'Free and open source. No ads, no account, no subscription.',
+    cta_download: 'Download for Windows',
+    cta_gitee: 'Gitee mirror',
+
+    footer_releases: 'Releases',
+    footer_issues: 'Issues',
+    footer_video: 'Demo video'
   }
-  for (const node of i18nAriaNodes) {
-    const key = node.getAttribute("data-i18n-aria-label");
-    if (!key) continue;
-    node.setAttribute("aria-label", getText(key));
-  }
-  for (const node of i18nAltNodes) {
-    const key = node.getAttribute("data-i18n-alt");
-    if (!key) continue;
-    node.setAttribute("alt", getText(key));
-  }
-  const galleryAltKeys = [
-    "gallery_alt_1",
-    "gallery_alt_2",
-    "gallery_alt_3",
-    "gallery_alt_4",
-    "gallery_alt_5",
-    "gallery_alt_6",
-    "gallery_alt_7",
-    "gallery_alt_8",
-    "gallery_alt_9",
-    "gallery_alt_10",
-  ];
-  lightboxAltTriggers.forEach((trigger, index) => {
-    const key = galleryAltKeys[index];
-    if (!key) return;
-    trigger.setAttribute("data-lightbox-alt", getText(key));
-  });
-  document.title = getText("doc_title");
-  const descriptionMeta = document.querySelector('meta[name="description"]');
-  const ogTitleMeta = document.querySelector('meta[property="og:title"]');
-  const ogDescriptionMeta = document.querySelector(
-    'meta[property="og:description"]',
-  );
-  const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
-  const twitterDescriptionMeta = document.querySelector(
-    'meta[name="twitter:description"]',
-  );
-  if (descriptionMeta)
-    descriptionMeta.setAttribute("content", getText("doc_desc"));
-  if (ogTitleMeta) ogTitleMeta.setAttribute("content", getText("doc_title"));
-  if (ogDescriptionMeta)
-    ogDescriptionMeta.setAttribute("content", getText("og_desc"));
-  if (twitterTitleMeta)
-    twitterTitleMeta.setAttribute("content", getText("doc_title"));
-  if (twitterDescriptionMeta)
-    twitterDescriptionMeta.setAttribute("content", getText("og_desc"));
-  syncSeoLanguageUrls();
-  for (const button of langButtons) {
-    button.classList.toggle(
-      "is-active",
-      button.getAttribute("data-lang") === currentLang,
-    );
-  }
-};
+}
 
-const selectWindowsExeAsset = (assets) => {
-  const exeAssets = assets.filter(
-    (asset) =>
-      asset &&
-      typeof asset.name === "string" &&
-      asset.name.toLowerCase().endsWith(".exe"),
-  );
-  if (!exeAssets.length) return null;
-  const score = (name) => {
-    const lower = name.toLowerCase();
-    let value = 0;
-    if (lower.includes("setup")) value += 4;
-    if (lower.includes("installer")) value += 3;
-    if (lower.includes("x64")) value += 2;
-    if (lower.includes("windows")) value += 1;
-    return value;
-  };
-  return exeAssets.sort((a, b) => score(b.name) - score(a.name))[0];
-};
+const STORAGE_KEY = 'fuyun-site-lang'
 
-const applyLatestExeUrl = (url = "") => {
-  if (!url) return;
-  for (const button of releaseButtons) {
-    button.href = url;
-  }
-};
+function detectLang() {
+  const fromQuery = new URLSearchParams(location.search).get('lang')
+  if (fromQuery === 'zh' || fromQuery === 'en') return fromQuery
+  const stored = localStorage.getItem(STORAGE_KEY)
+  if (stored === 'zh' || stored === 'en') return stored
+  return (navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+}
 
-const applyLatestVersionToButtons = (tagName = "") => {
-  const text = tagName
-    ? currentLang === "en"
-      ? `Download ${tagName} (Windows .exe)`
-      : `下载 ${tagName}（Windows .exe）`
-    : getText("download_latest_exe");
-  for (const button of releaseButtons) {
-    button.textContent = text;
-  }
-};
+let currentLang = detectLang()
 
-const applyLatestVersion = (tagName = "", publishedAt = "") => {
-  if (!releaseVersionNodes.length) return;
-  const dateText = publishedAt
-    ? new Date(publishedAt).toISOString().slice(0, 10)
-    : "";
-  const fallbackText = getText("version_loading");
-  const text = tagName
-    ? dateText
-      ? currentLang === "en"
-        ? `${tagName} (${dateText})`
-        : `${tagName}（${dateText}）`
-      : tagName
-    : fallbackText;
-  for (const node of releaseVersionNodes) {
-    node.textContent = text;
-  }
-};
-
-const applyReleaseUi = () => {
-  applyLatestVersion(
-    latestReleaseState.tagName,
-    latestReleaseState.publishedAt,
-  );
-  applyLatestVersionToButtons(latestReleaseState.tagName);
-  applyLatestExeUrl(latestReleaseState.exeUrl);
-};
-
-const loadLatestReleaseInfo = async () => {
-  if (!releaseButtons.length && !releaseVersionNodes.length) return;
-  try {
-    const response = await fetch(
-      "https://api.github.com/repos/zRq1351/fuyun_tools/releases/latest",
-    );
-    if (!response.ok) return;
-    const latestRelease = await response.json();
-    latestReleaseState.tagName = latestRelease.tag_name || "";
-    latestReleaseState.publishedAt = latestRelease.published_at || "";
-    if (latestRelease.tag_name) {
-      applyLatestVersion(
-        latestReleaseState.tagName,
-        latestReleaseState.publishedAt,
-      );
-      applyLatestVersionToButtons(latestReleaseState.tagName);
+function applyLang(lang) {
+  const dict = I18N[lang] || I18N.zh
+  for (const node of document.querySelectorAll('[data-i18n]')) {
+    const key = node.getAttribute('data-i18n')
+    const value = dict[key]
+    if (!value) continue
+    if (value.includes('<br>')) {
+      node.innerHTML = value
+    } else {
+      node.textContent = value
     }
-    const exeAsset = selectWindowsExeAsset(
-      Array.isArray(latestRelease.assets) ? latestRelease.assets : [],
-    );
-    latestReleaseState.exeUrl = exeAsset?.browser_download_url || "";
-    if (!latestReleaseState.exeUrl) return;
-    applyLatestExeUrl(latestReleaseState.exeUrl);
-  } catch (_error) {}
-};
-
-const initializeLanguage = () => {
-  const searchParams = new URLSearchParams(window.location.search);
-  const queryLang = searchParams.get("lang");
-  const storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-  if (queryLang === "en" || queryLang === "zh") {
-    currentLang = queryLang;
-  } else if (storedLang === "en" || storedLang === "zh") {
-    currentLang = storedLang;
   }
-  applyLanguage();
-  applyReleaseUi();
-  for (const button of langButtons) {
-    button.addEventListener("click", () => {
-      const nextLang = button.getAttribute("data-lang");
-      if (nextLang !== "zh" && nextLang !== "en") return;
-      if (nextLang === currentLang) return;
-      currentLang = nextLang;
-      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
-      const target = buildLanguageUrl(currentLang);
-      window.history.replaceState({}, "", target);
-      applyLanguage();
-      applyReleaseUi();
-    });
-  }
-};
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+  const toggle = document.getElementById('langToggle')
+  if (toggle) toggle.textContent = lang === 'zh' ? 'EN' : '中文'
+  localStorage.setItem(STORAGE_KEY, lang)
+  currentLang = lang
+}
 
-initializeLanguage();
-loadLatestReleaseInfo();
+applyLang(currentLang)
 
-// Particle animation system
-function createParticles() {
-  const particlesContainer = document.createElement("div");
-  particlesContainer.className = "particles";
-  document.body.appendChild(particlesContainer);
+document.getElementById('langToggle')?.addEventListener('click', () => {
+  const next = currentLang === 'zh' ? 'en' : 'zh'
+  applyLang(next)
+  const url = new URL(location.href)
+  url.searchParams.set('lang', next)
+  history.replaceState(null, '', url)
+})
 
-  function createParticle() {
-    const particle = document.createElement("div");
-    particle.className = "particle";
+/* 导航：滚动后出现下边框 */
+const nav = document.getElementById('nav')
+const onScroll = () => {
+  if (!nav) return
+  nav.classList.toggle('is-scrolled', window.scrollY > 8)
+}
+onScroll()
+window.addEventListener('scroll', onScroll, {passive: true})
 
-    // Random starting position
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = Math.random() * 10 + 8 + "s";
-    particle.style.animationDelay = Math.random() * 5 + "s";
-
-    particlesContainer.appendChild(particle);
-
-    // Remove particle after animation
-    setTimeout(() => {
-      if (particle.parentNode) {
-        particle.parentNode.removeChild(particle);
+/* 滚动淡入：只给区块与图，避免满屏动效 */
+const revealTargets = document.querySelectorAll('.section > .wrap > *, .shot-hero')
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('is-in')
+        io.unobserve(entry.target)
       }
-    }, 15000);
-  }
-
-  // Create particles continuously
-  setInterval(createParticle, 300);
-
-  // Create initial particles
-  for (let i = 0; i < 20; i++) {
-    setTimeout(createParticle, i * 100);
+    },
+    {rootMargin: '0px 0px -8% 0px', threshold: 0.05}
+  )
+  for (const el of revealTargets) {
+    el.classList.add('reveal')
+    io.observe(el)
   }
 }
 
-// Intersection Observer for scroll animations
-function initScrollAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-      }
-    });
-  }, observerOptions);
-
-  // Observe all sections
-  document.querySelectorAll(".section").forEach((section) => {
-    observer.observe(section);
-  });
-}
-
-// Typing effect for hero title
-function addTypingEffect() {
-  const heroTitle = document.querySelector("h1");
-  if (!heroTitle) return;
-
-  const cursor = document.createElement("span");
-  cursor.className = "typing-cursor";
-  heroTitle.appendChild(cursor);
-}
-
-// Enhanced button hover effects
-function enhanceButtons() {
-  document.querySelectorAll(".btn").forEach((btn) => {
-    btn.addEventListener("mouseenter", function (e) {
-      const ripple = document.createElement("span");
-      ripple.style.cssText = `
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
-        transform: scale(0);
-        animation: ripple 0.6s linear;
-        pointer-events: none;
-      `;
-
-      const rect = this.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      ripple.style.width = ripple.style.height = size + "px";
-      ripple.style.left = e.clientX - rect.left - size / 2 + "px";
-      ripple.style.top = e.clientY - rect.top - size / 2 + "px";
-
-      this.style.position = "relative";
-      this.style.overflow = "hidden";
-      this.appendChild(ripple);
-
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-
-  // Add ripple animation CSS
-  const style = document.createElement("style");
-  style.textContent = `
-    @keyframes ripple {
-      to {
-        transform: scale(4);
-        opacity: 0;
-      }
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-// Glowing effect for cards
-function addCardGlow() {
-  document
-    .querySelectorAll(".card, .usage-step, .arch-item")
-    .forEach((card) => {
-      card.addEventListener("mousemove", function (e) {
-        const rect = this.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        this.style.background = `
-        radial-gradient(circle at ${x}px ${y}px, rgba(99, 178, 255, 0.1), transparent 50%),
-        rgba(15, 24, 50, 0.76)
-      `;
-      });
-
-      card.addEventListener("mouseleave", function () {
-        this.style.background = "rgba(15, 24, 50, 0.76)";
-      });
-    });
-}
-
-// Initialize all enhancements
-function initEnhancements() {
-  createParticles();
-  initScrollAnimations();
-  addTypingEffect();
-  enhanceButtons();
-  addCardGlow();
-}
-
-// Run when DOM is ready
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initEnhancements);
-} else {
-  initEnhancements();
-}
-
+/* 年份 */
+const year = document.getElementById('year')
+if (year) year.textContent = String(new Date().getFullYear())

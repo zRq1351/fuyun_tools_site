@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>fuyun_tools - Windows AI划词 · 截图OCR · 剪贴板管理 · 录屏 · 效率工具</title>
-  <meta name="description" content="fuyun_tools 是一款集剪贴板历史管理、截图标注与录屏、图片 OCR、Windows AI 划词、应用启动器、文档管理（含桌面小部件）于一体的桌面效率工具。">
-  <meta name="keywords" content="fuyun_tools,剪贴板管理,AI划词,图片OCR,录屏,截图标注,应用启动器,文档管理,系统托盘工具,Tauri,桌面效率工具">
+  <title>fuyun_tools — 键盘优先的 Windows 效率中枢</title>
+  <meta name="description" content="fuyun_tools 把剪贴板、AI 划词、截图 OCR、屏幕录制、手机投屏、应用启动器与文档管理收进一个 30 MB 的 Windows 托盘应用。纯本地、纯键盘、纯原生。">
+  <meta name="keywords" content="剪贴板管理,截图OCR,划词翻译,屏幕录制,手机投屏,应用启动器,文档管理,Windows效率工具,Tauri">
   <meta name="author" content="zRq1351">
   <meta name="application-name" content="fuyun_tools">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#060912">
+  <meta name="theme-color" content="#0a0a0b">
   <link rel="canonical" href="https://zrq1351.github.io/fuyun_tools_site/?lang=zh">
   <link rel="alternate" hreflang="zh-CN" href="https://zrq1351.github.io/fuyun_tools_site/?lang=zh">
   <link rel="alternate" hreflang="en" href="https://zrq1351.github.io/fuyun_tools_site/?lang=en">
@@ -20,62 +19,33 @@
   <meta property="og:site_name" content="fuyun_tools">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="fuyun_tools - Windows AI划词 · 截图OCR · 剪贴板管理 · 录屏 · 效率工具">
-  <meta property="og:description" content="统一管理文字与图片剪贴板，在 Windows 上实现 AI 划词翻译、截图标注、录屏音频采集、应用启动器、文档管理与图片 OCR 识别。">
+  <meta property="og:title" content="fuyun_tools — 键盘优先的 Windows 效率中枢">
+  <meta property="og:description" content="七个高频动作，一套快捷键，一个 30 MB 的托盘应用。纯本地、纯键盘、纯原生。">
   <meta property="og:url" content="https://zrq1351.github.io/fuyun_tools_site/?lang=zh">
-  <meta property="og:image" content="https://zrq1351.github.io/fuyun_tools_site/images/128x128.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="128">
-  <meta property="og:image:height" content="128">
-  <meta property="og:image:alt" content="fuyun_tools 品牌图标">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="fuyun_tools - Windows AI划词 · 截图OCR · 剪贴板管理 · 录屏 · 效率工具">
-  <meta name="twitter:description" content="统一管理文字与图片剪贴板，在 Windows 上实现 AI 划词翻译、截图标注、录屏音频采集、应用启动器、文档管理与图片 OCR 识别。">
-  <meta name="twitter:image" content="https://zrq1351.github.io/fuyun_tools_site/images/128x128.png">
-  <meta name="twitter:image:alt" content="fuyun_tools 品牌图标">
+  <meta property="og:image" content="https://zrq1351.github.io/fuyun_tools_site/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fuyun_tools — 键盘优先的 Windows 效率中枢">
+  <meta name="twitter:description" content="七个高频动作，一套快捷键，一个 30 MB 的托盘应用。纯本地、纯键盘、纯原生。">
+  <meta name="twitter:image" content="https://zrq1351.github.io/fuyun_tools_site/images/og-cover.png">
   <link rel="icon" type="image/png" href="./images/128x128.png">
   <link rel="apple-touch-icon" href="./images/128x128.png">
   <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "fuyun_tools",
       "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Windows",
-      "description": "fuyun_tools 是一款集剪贴板历史管理、截图标注与录屏、图片 OCR、Windows AI 划词、应用启动器与文档管理于一体的桌面效率工具。",
+      "operatingSystem": "Windows 10, Windows 11",
+      "description": "键盘优先的 Windows 效率中枢：剪贴板、AI 划词、截图 OCR、屏幕录制、手机投屏、应用启动器与文档管理。",
       "url": "https://zrq1351.github.io/fuyun_tools_site/",
       "downloadUrl": "https://github.com/zRq1351/fuyun_tools/releases/latest",
-      "image": "https://zrq1351.github.io/fuyun_tools_site/images/128x128.png",
-      "author": {
-        "@type": "Person",
-        "name": "zRq1351"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "name": "fuyun_tools",
-          "url": "https://zrq1351.github.io/fuyun_tools_site/",
-          "inLanguage": ["zh-CN", "en"]
-        },
-        {
-          "@type": "Organization",
-          "name": "fuyun_tools",
-          "url": "https://zrq1351.github.io/fuyun_tools_site/",
-          "logo": "https://zrq1351.github.io/fuyun_tools_site/images/128x128.png",
-          "sameAs": ["https://github.com/zRq1351/fuyun_tools"]
-        }
-      ]
+      "image": "https://zrq1351.github.io/fuyun_tools_site/images/og-cover.png",
+      "author": { "@type": "Person", "name": "zRq1351" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     }
   </script>
   <script type="application/ld+json">
@@ -86,350 +56,207 @@
         {
           "@type": "Question",
           "name": "fuyun_tools 支持哪些平台？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "fuyun_tools 目前仅支持 Windows 10/11（64 位），部分功能依赖 Windows 特有 API，不支持 macOS 和 Linux。"
-          }
+          "acceptedAnswer": { "@type": "Answer", "text": "仅支持 Windows 10 / 11（64 位）。部分能力依赖 Windows 特有 API，不支持 macOS 与 Linux。" }
         },
         {
           "@type": "Question",
-          "name": "fuyun_tools 是免费的吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "是的，fuyun_tools 完全免费开源（GPL-2.0），无任何收费功能，源代码托管在 GitHub 上可自由审计。"
-          }
+          "name": "fuyun_tools 收费吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "完全免费开源（GPL-2.0），无收费功能，源码可在 GitHub 审计。" }
         },
         {
           "@type": "Question",
-          "name": "fuyun_tools 的全局快捷键有哪些？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "共 6 组全局快捷键：Ctrl+Shift+Z 文本剪贴板、Ctrl+Shift+X 图片剪贴板、Ctrl+Shift+S 截图标注、Alt+R 录屏控制、Alt+Q 应用启动器、Ctrl+Shift+D 文档管理器。均可在设置中自定义。"
-          }
+          "name": "数据会被上传吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。剪贴板历史、文档索引、OCR 全部在本地处理；只有你主动使用 AI 划词或检查更新时才会联网。" }
         },
         {
           "@type": "Question",
-          "name": "fuyun_tools 的数据会上传到云端吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不会。所有数据存储在本地，OCR 使用本地引擎离线运行，不上传图片。AI 请求仅发往您配置的 API 服务商，API Key 通过 Windows 凭据管理器加密存储。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "如何配置 AI 翻译/解释功能？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "启动后进入设置 → AI 设置，选择内置提供商（DeepSeek / 通义千问 / 小米 Mimo）或自定义 OpenAI 兼容 API，填入 API Key 点击连接测试。划词选中文本即自动弹出翻译/解释/自定义提示词工具栏。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "录屏功能需要额外安装什么？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "录屏依赖 ffmpeg，首次使用时会在设置中自动检查并提示下载（无需手动安装），完成后即可录制。支持系统音频与麦克风同时采集，支持按键说话。"
-          }
+          "name": "有哪些全局快捷键？",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ctrl+Shift+Z 文本剪贴板、Ctrl+Shift+X 图片剪贴板、Ctrl+Shift+S 截图标注、Alt+R 录屏、Alt+Q 启动器、Ctrl+Shift+D 文档管理，均可在设置中修改。" }
         }
       ]
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container nav">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="./images/128x128.png" alt="fuyun_tools logo">
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="fuyun_tools">
+        <img src="./images/128x128.png" alt="" width="22" height="22">
         <span>fuyun_tools</span>
       </a>
-      <div class="nav-right">
-        <nav class="nav-links">
-          <a href="#features" data-i18n="nav_features">功能</a>
-          <a href="#usage" data-i18n="nav_usage">使用</a>
-          <a href="#gallery" data-i18n="nav_gallery">界面</a>
-          <a href="#architecture" data-i18n="nav_architecture">架构</a>
-        </nav>
-        <div class="lang-switch">
-          <button class="lang-btn is-active" type="button" data-lang="zh">中</button>
-          <button class="lang-btn" type="button" data-lang="en">EN</button>
-        </div>
-        <a class="nav-github" href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noreferrer" aria-label="GitHub 仓库" data-i18n-aria-label="github_repo_label">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.37-1.33-1.73-1.33-1.73-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.2 1.83 1.2 1.05 1.78 2.77 1.27 3.44.97.1-.75.41-1.27.74-1.56-2.67-.3-5.47-1.31-5.47-5.86 0-1.3.47-2.37 1.23-3.2-.12-.3-.53-1.5.12-3.13 0 0 1-.32 3.3 1.22a11.58 11.58 0 0 1 6 0c2.28-1.54 3.29-1.22 3.29-1.22.66 1.63.25 2.83.12 3.13.77.83 1.23 1.9 1.23 3.2 0 4.56-2.8 5.56-5.48 5.86.42.36.8 1.08.8 2.18v3.24c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z"/>
-          </svg>
-        </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#capabilities" data-i18n="nav_features">能力</a>
+        <a href="#interface" data-i18n="nav_interface">界面</a>
+        <a href="#shortcuts" data-i18n="nav_shortcuts">快捷键</a>
+        <a href="#specs" data-i18n="nav_specs">规格</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang" id="langToggle" type="button" aria-label="切换语言">EN</button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/zRq1351/fuyun_tools/releases/latest" target="_blank" rel="noopener" data-i18n="nav_download">下载</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Tech orbs decoration -->
-    <div class="tech-orb tech-orb-1"></div>
-    <div class="tech-orb tech-orb-2"></div>
-    <div class="tech-orb tech-orb-3"></div>
-    
-    <section class="hero hologram data-flow">
-      <div class="container hero-grid">
-        <div>
-          <p class="badge" data-i18n="hero_badge">Windows AI 划词 + 截图录屏 OCR + 剪贴板管理</p>
-          <h1 data-i18n="hero_title">把剪贴板、截图录屏 OCR 和 AI 划词，做成一条真正可用的效率链路</h1>
-          <p class="hero-desc" data-i18n="hero_desc">
-            fuyun_tools 常驻系统托盘，通过统一快捷键管理文字与图片历史；在 Windows 上进一步打通选词翻译、快捷截图录屏与图片 OCR 识别的完整路径。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary js-latest-exe" href="https://github.com/zRq1351/fuyun_tools/releases/latest" target="_blank" rel="noreferrer">下载最新版（Windows .exe）</a>
-            <a class="btn btn-secondary" href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noreferrer" data-i18n="view_source">查看源码</a>
-          </div>
-          <div class="hero-meta">
-            <span data-i18n="meta_stack">技术栈：Vue 3 + Element Plus + Tauri 2 + Rust</span>
-            <span data-i18n="meta_ai_sdk">AI SDK：async-openai（OpenAI 兼容）</span>
-            <span><span class="js-version-label" data-i18n="latest_version_label">当前最新版本：</span><strong class="js-latest-version">加载中...</strong></span>
-          </div>
-        </div>
-        <div class="panel">
-          <img class="hero-brand-mark" src="./images/128x128.png" alt="fuyun_tools 品牌标识">
-          <h3 data-i18n="core_title">核心能力</h3>
-          <ul>
-            <li data-i18n="core_1">文本剪贴板自动记录、去重、搜索、分类、回填</li>
-            <li data-i18n="core_2">图片剪贴板缩略图管理、双击回填、全屏预览、磁盘限额</li>
-            <li data-i18n="core_3">Windows 划词工具栏支持翻译 / 解释 / 复制 / 自定义提示词 / 网页搜索</li>
-            <li data-i18n="core_screenshot">Windows 截图标注工具：框选/圆形/箭头/文字/画笔/马赛克/取色器，支持长截图与固定到屏幕</li>
-            <li data-i18n="core_7">Windows 录屏胶囊支持开始/暂停/恢复/停止，系统音频+麦克风采集，按键说话</li>
-            <li data-i18n="core_6">Windows 固定图片窗口右键 OCR 识别，双引擎离线运行</li>
-            <li data-i18n="core_launcher">Windows 应用启动器（Alt+Q）：扫描开始菜单，模糊搜索快速启动</li>
-            <li data-i18n="core_docs">Windows 文档管理器（Ctrl+Shift+D）+ 桌面小部件：索引/仓库双模式、FTS5 全文搜索、系统文件图标、拖拽导入</li>
-            <li data-i18n="core_4">支持 DeepSeek、通义千问、小米 Mimo 与自定义 OpenAI 兼容服务</li>
-            <li data-i18n="core_backup">数据备份与恢复：设置/历史/图片一键导出，自动备份与回滚</li>
-            <li data-i18n="core_system">全局热键、托盘菜单、开机自启、中英双语国际化、应用更新、系统诊断</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <h2 data-i18n="features_title">功能模块</h2>
-        <div class="cards">
-          <article class="card">
-            <h3 data-i18n="feature_1_title">剪贴板管理</h3>
-            <p data-i18n="feature_1_desc">自动去重记录文本历史，支持分类、固定、容量保护，键盘方向键与鼠标双路径交互回填。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_2_title">图片剪贴板</h3>
-            <p data-i18n="feature_2_desc">自动捕获图片历史，异步缩略图加载，磁盘配额管理，支持分类、标记与全屏预览。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_3_title">AI 划词助手</h3>
-            <p data-i18n="feature_3_desc">Windows 下监听文本选择与鼠标事件，自动弹出工具栏，支持翻译/解释/复制/自定义提示词与网页搜索，流式输出。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_screenshot_title">截图标注</h3>
-            <p data-i18n="feature_screenshot_desc">区域截图与自动窗口检测，提供框选/圆形/箭头/文字/画笔/马赛克/取色器等标注工具，支持撤销重做、长截图与固定到屏幕。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_7_title">图片 OCR</h3>
-            <p data-i18n="feature_7_desc">固定图片窗口右键触发 OCR 识别，双引擎（Windows 原生 + PaddleOCR）离线运行，结果在独立文本窗口展示。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_8_title">录屏与音频采集</h3>
-            <p data-i18n="feature_8_desc">录屏胶囊支持开始/暂停/恢复/停止，支持系统音频与麦克风设备选择，按键说话，可配置帧率与码率参数，ffmpeg 按需下载。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_launcher_title">应用启动器</h3>
-            <p data-i18n="feature_launcher_desc">扫描开始菜单快捷方式，支持模糊搜索、分类管理、自定义命令，键盘导航快速启动应用（Alt+Q）。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_docs_title">文档管理器</h3>
-            <p data-i18n="feature_docs_desc">索引与仓库双模式管理文件，FTS5 全文搜索，系统文件图标自动提取，桌面小组件支持拖拽即导、常驻桌面使用（Ctrl+Shift+D）。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_4_title">AI 服务配置</h3>
-            <p data-i18n="feature_4_desc">内置 DeepSeek、通义千问、小米 Mimo 提供商，支持自定义 OpenAI 兼容服务，API Key 本地加密保存，提供连接测试。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_backup_title">备份与诊断</h3>
-            <p data-i18n="feature_backup_desc">设置/历史/图片一键导出与恢复，支持自动备份与回滚保护；内置系统诊断面板监控存储、依赖与性能状态。</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="feature_5_title">系统集成</h3>
-            <p data-i18n="feature_5_desc">应用常驻托盘，支持 6 组全局热键，具备开机自启、自动更新、主题切换（暗色/亮色/护眼），零数据上传，OCR 完全离线。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="usage">
-      <div class="container">
-        <h2 data-i18n="usage_title">软件使用流程</h2>
-        <div class="usage-grid">
-          <article class="usage-step">
-            <span class="step-index">01</span>
-            <h3 data-i18n="usage_1_title">基础配置与启动</h3>
-            <p data-i18n="usage_1_desc">启动后常驻托盘，建议首先进入设置配置 AI 服务与 API Key、调整各类历史上限与快捷键设置。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">02</span>
-            <h3 data-i18n="usage_2_title">文本与图片剪贴板</h3>
-            <p data-i18n="usage_2_desc">使用 Ctrl+Shift+Z / Ctrl+Shift+X 快速唤出文字/图片窗口，通过方向键、回车或双击回填到当前焦点应用。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">03</span>
-            <h3 data-i18n="usage_3_title">AI 划词助手</h3>
-            <p data-i18n="usage_3_desc">Windows 任意应用中选中文本自动弹出工具栏，支持一键翻译、解释、复制及自定义提示词流式结果展示。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">04</span>
-            <h3 data-i18n="usage_4_title">截图标注与 OCR</h3>
-            <p data-i18n="usage_4_desc">使用 Ctrl+Shift+S 区域截图，通过标注工具编辑后复制/保存/固定到屏幕，在固定窗口右键触发 OCR 文字识别。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">05</span>
-            <h3 data-i18n="usage_5_title">录屏与音频采集</h3>
-            <p data-i18n="usage_5_desc">进入设置启用录屏后通过录屏胶囊开始录制（Alt+R）；首次自动检查并按需下载 ffmpeg，支持按键说话控制麦克风。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">06</span>
-            <h3 data-i18n="usage_launcher_title">应用启动器</h3>
-            <p data-i18n="usage_launcher_desc">使用 Alt+Q 唤出启动器，输入关键词模糊匹配应用名称，回车快速启动；支持分类管理与自定义命令。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">07</span>
-            <h3 data-i18n="usage_docs_title">文档管理器</h3>
-            <p data-i18n="usage_docs_desc">使用 Ctrl+Shift+D 打开主窗口，或在设置中开启桌面小组件常驻使用。拖拽导入文件，按分类整理，FTS5 全文搜索定位，支持导入撤销与孤儿检测。</p>
-          </article>
-          <article class="usage-step">
-            <span class="step-index">08</span>
-            <h3 data-i18n="usage_backup_title">数据备份与恢复</h3>
-            <p data-i18n="usage_backup_desc">在设置中手动导出备份包，或开启自动备份按日/周/月定期执行；支持合并/覆写两种恢复策略与回滚保护。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section muted" id="gallery">
-      <div class="container">
-        <h2 data-i18n="gallery_title">界面预览</h2>
-        <p class="gallery-desc" data-i18n="gallery_desc">以下为软件真实界面截图，展示核心工作流与窗口体验。</p>
-        <div class="gallery-grid">
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/1.png" data-lightbox-alt="fuyun_tools 文本剪贴板窗口">
-              <img class="shot-image" src="./images/1.png" alt="fuyun_tools 文本剪贴板窗口" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_1">文本剪贴板窗口</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/2.png" data-lightbox-alt="fuyun_tools 图片剪贴板列表">
-              <img class="shot-image" src="./images/2.png" alt="fuyun_tools 图片剪贴板列表" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_2">图片历史管理</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/3.png" data-lightbox-alt="fuyun_tools 图片全屏预览">
-              <img class="shot-image" src="./images/3.png" alt="fuyun_tools 图片全屏预览" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_3">大图预览模式</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/4.png" data-lightbox-alt="fuyun_tools 划词工具栏">
-              <img class="shot-image" src="./images/4.png" alt="fuyun_tools 划词工具栏" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_4">划词工具栏</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/5.png" data-lightbox-alt="fuyun_tools AI 结果窗口">
-              <img class="shot-image" src="./images/5.png" alt="fuyun_tools 结果窗口" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_5">AI 结果窗口</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/6.png" data-lightbox-alt="fuyun_tools 设置页面">
-              <img class="shot-image" src="./images/6.png" alt="fuyun_tools 设置页面" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_6">设置页（AI 配置）</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/7.png" data-lightbox-alt="fuyun_tools 应用启动器">
-              <img class="shot-image" src="./images/7.png" alt="fuyun_tools 应用启动器" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_7">应用启动器</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/8.png" data-lightbox-alt="fuyun_tools 启动器分类管理">
-              <img class="shot-image" src="./images/8.png" alt="fuyun_tools 启动器分类管理" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_8">启动器分类管理</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/9.png" data-lightbox-alt="fuyun_tools 文档管理器">
-              <img class="shot-image" src="./images/9.png" alt="fuyun_tools 文档管理器" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_9">文档管理器</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot-trigger" type="button" data-lightbox-src="./images/10.png" data-lightbox-alt="fuyun_tools 文档导入管理">
-              <img class="shot-image" src="./images/10.png" alt="fuyun_tools 文档导入管理" loading="lazy">
-            </button>
-            <figcaption data-i18n="gallery_10">文档导入管理</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="architecture">
-      <div class="container">
-        <h2 data-i18n="arch_title">实现架构</h2>
-        <div class="architecture">
-          <div class="arch-item">
-            <h3 data-i18n="arch_1_title">前端层</h3>
-            <p data-i18n="arch_1_desc">多页面 Vue 结构分别承载剪贴板、图片管理、截图编辑、录屏胶囊、启动器、文档管理、设置、划词工具栏与结果窗口。</p>
-          </div>
-          <div class="arch-item">
-            <h3 data-i18n="arch_2_title">Tauri 运行层</h3>
-            <p data-i18n="arch_2_desc">Rust 侧统一管理全局快捷键、托盘菜单、窗口行为、插件能力与状态同步。</p>
-          </div>
-          <div class="arch-item">
-            <h3 data-i18n="arch_3_title">业务服务层</h3>
-            <p data-i18n="arch_3_desc">拆分为 clipboard / image_clipboard / ai / screenshot / recording / launcher / document / backup / diagnostic 服务，涵盖历史监听、流式 AI、截图标注、录屏采集与数据备份。</p>
-          </div>
-          <div class="arch-item">
-            <h3 data-i18n="arch_4_title">Windows 扩展特性</h3>
-            <p data-i18n="arch_4_desc">通过全局鼠标/键盘 Hook 与文本选择引擎，驱动划词工具栏与截图取色器等交互，结合 WASAPI/WGC 实现系统级音频与录屏采集。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cta" id="download">
-      <div class="container cta-box">
-        <div>
-          <h2 data-i18n="cta_title">开始使用 fuyun_tools</h2>
-          <p data-i18n="cta_desc">下载发布包，首次运行后自动生成配置。在设置中配置模型与 API Key 即可开始 AI 划词。</p>
-        </div>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="hero_eyebrow">Windows 10 / 11 · 本地优先 · GPL-2.0</p>
+        <h1 data-i18n="hero_title">把 Windows 变成<br>一台键盘优先的机器</h1>
+        <p class="lede" data-i18n="hero_lede">七个高频动作，一套快捷键。剪贴板、AI 划词、截图 OCR、录屏、投屏、启动器、文档管理——收进一个 30 MB 的托盘应用。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary js-latest-exe" href="https://github.com/zRq1351/fuyun_tools/releases/latest" target="_blank" rel="noreferrer">下载最新版（Windows .exe）</a>
-          <a class="btn btn-secondary" href="https://github.com/zRq1351/fuyun_tools/blob/master/README.md" target="_blank" rel="noreferrer" data-i18n="view_guide">查看使用说明</a>
+          <a class="btn btn-primary" href="https://github.com/zRq1351/fuyun_tools/releases/latest" target="_blank" rel="noopener" data-i18n="hero_download">下载 Windows 版</a>
+          <a class="btn btn-ghost" href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noopener" data-i18n="hero_source">查看源码</a>
+        </div>
+        <p class="hero-meta" data-i18n="hero_meta">30 MB · 无需账号 · 数据不出本机 · 覆盖安装保留配置</p>
+
+        <figure class="shot shot-hero">
+          <img src="./images/app-settings.png" alt="fuyun_tools 设置中心" width="1748" height="1216" loading="eager">
+          <figcaption data-i18n="hero_caption">设置中心 · 三栏结构，所有能力一屏可达</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2 data-i18n="why_title">为什么用它</h2>
+        <div class="cols-3">
+          <div class="col">
+            <h3 data-i18n="why_1_title">一次按键，而不是七次点击</h3>
+            <p data-i18n="why_1_desc">每个能力都有全局快捷键，从任何窗口直接唤起，手指不用离开键盘。</p>
+          </div>
+          <div class="col">
+            <h3 data-i18n="why_2_title">全部本地，没有账号</h3>
+            <p data-i18n="why_2_desc">剪贴板、文档索引、OCR 都在本机处理。不注册、不订阅、不上传。</p>
+          </div>
+          <div class="col">
+            <h3 data-i18n="why_3_title">按需启用，不打扰系统</h3>
+            <p data-i18n="why_3_desc">功能默认关闭，用哪个开哪个；关掉的入口不会占用快捷键或后台资源。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <h2 data-i18n="cap_title">七项能力</h2>
+        <div class="cap-grid">
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Ctrl+Shift+Z</span><h3 data-i18n="cap_1_title">文字剪贴板</h3></div>
+            <p data-i18n="cap_1_desc">三层去重、分类置顶、容量保护。选中条目按 T 翻译、E 解释，结果可一键回写。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Ctrl+Shift+X</span><h3 data-i18n="cap_2_title">图片剪贴板</h3></div>
+            <p data-i18n="cap_2_desc">异步缩略图、磁盘配额、全屏预览，拖拽即可批量导入。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Ctrl+Shift+S</span><h3 data-i18n="cap_3_title">截图与 OCR</h3></div>
+            <p data-i18n="cap_3_desc">区域 / 长截图、几何标注与马赛克、取色器，双引擎离线 OCR。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Alt+R</span><h3 data-i18n="cap_4_title">屏幕录制</h3></div>
+            <p data-i18n="cap_4_desc">WGC 采集 + WASAPI 音轨，多显示器选择，悬浮胶囊随时暂停。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd" data-i18n="cap_5_kbd">设置开启</span><h3 data-i18n="cap_5_title">手机投屏</h3></div>
+            <p data-i18n="cap_5_desc">USB 或 WiFi 直连，反向控制、独立应用投屏、息屏投屏。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Alt+Q</span><h3 data-i18n="cap_6_title">应用启动器</h3></div>
+            <p data-i18n="cap_6_desc">全盘扫描 + 模糊搜索，回车即开；支持自定义命令与分类。</p>
+          </article>
+          <article class="cap">
+            <div class="cap-head"><span class="cap-kbd">Ctrl+Shift+D</span><h3 data-i18n="cap_7_title">文档管理</h3></div>
+            <p data-i18n="cap_7_desc">索引与仓库双模式，FTS5 全文检索，标签治理与批量打标。</p>
+          </article>
+          <article class="cap cap-more">
+            <div class="cap-head"><span class="cap-kbd" data-i18n="cap_more_kbd">还有</span><h3 data-i18n="cap_more_title">备份、主题、自定义命令</h3></div>
+            <p data-i18n="cap_more_desc">设置与历史可整体导出恢复；深浅主题跟随系统；启动器支持自定义命令。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="wrap">
+        <h2 data-i18n="ui_title">界面</h2>
+        <p class="section-lede" data-i18n="ui_lede">所有窗口共用一套视觉语言：中性灰阶、1px 发丝线、墨色主按钮。没有毛玻璃，没有渐变。</p>
+        <figure class="shot shot-crop">
+          <img src="./images/app-settings-rows.png" alt="设置项行式排布" width="961" height="860" loading="lazy">
+          <figcaption data-i18n="ui_caption">设置项行式排布：标签在左，控件右对齐，说明写在标签下方</figcaption>
+        </figure>
+        <div class="cols-2 detail">
+          <div>
+            <h3 data-i18n="ui_d1_title">深浅两套主题</h3>
+            <p data-i18n="ui_d1_desc">跟随系统或手动固定；切换即时生效，不需要重启任何窗口。</p>
+          </div>
+          <div>
+            <h3 data-i18n="ui_d2_title">键盘可达</h3>
+            <p data-i18n="ui_d2_desc">统一的焦点环、完整的 Tab 顺序，所有操作都能只用键盘完成。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shortcuts">
+      <div class="wrap">
+        <h2 data-i18n="sc_title">快捷键</h2>
+        <p class="section-lede" data-i18n="sc_lede">默认值如下，全部可以在设置中重新绑定。</p>
+        <div class="kbd-table">
+          <div class="kbd-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span><span class="kbd-desc" data-i18n="sc_1">文字剪贴板</span></div>
+          <div class="kbd-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>X</kbd></span><span class="kbd-desc" data-i18n="sc_2">图片剪贴板</span></div>
+          <div class="kbd-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="kbd-desc" data-i18n="sc_3">截图与标注</span></div>
+          <div class="kbd-row"><span class="keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="kbd-desc" data-i18n="sc_4">文档管理</span></div>
+          <div class="kbd-row"><span class="keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>R</kbd></span><span class="kbd-desc" data-i18n="sc_5">开始 / 停止录屏</span></div>
+          <div class="kbd-row"><span class="keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>Q</kbd></span><span class="kbd-desc" data-i18n="sc_6">应用启动器</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="wrap">
+        <h2 data-i18n="spec_title">规格</h2>
+        <dl class="specs">
+          <div><dt data-i18n="spec_os_k">系统</dt><dd data-i18n="spec_os_v">Windows 10 1809+ / Windows 11（64 位）</dd></div>
+          <div><dt data-i18n="spec_size_k">安装体积</dt><dd data-i18n="spec_size_v">安装包 31 MB，安装后约 120 MB（含 OCR 模型）</dd></div>
+          <div><dt data-i18n="spec_stack_k">技术栈</dt><dd>Tauri 2 · Rust · Vue 3 · SQLite（FTS5）</dd></div>
+          <div><dt data-i18n="spec_data_k">数据位置</dt><dd data-i18n="spec_data_v">全部保存在本机；覆盖安装与升级不会清除历史</dd></div>
+          <div><dt data-i18n="spec_net_k">联网行为</dt><dd data-i18n="spec_net_v">仅在你主动使用 AI 或检查更新时联网</dd></div>
+          <div><dt data-i18n="spec_license_k">许可</dt><dd>GPL-2.0 · <a href="https://github.com/zRq1351/fuyun_tools/blob/master/LICENSE" target="_blank" rel="noopener">LICENSE</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2 data-i18n="cta_title">现在下载</h2>
+          <p data-i18n="cta_desc">免费开源，无广告、无账号、无订阅。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/zRq1351/fuyun_tools/releases/latest" target="_blank" rel="noopener" data-i18n="cta_download">下载 Windows 版</a>
+          <a class="btn btn-ghost" href="https://gitee.com/zrq1351/fuyun_tools" target="_blank" rel="noopener" data-i18n="cta_gitee">Gitee 镜像</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-wrap">
-      <p>© 2026 fuyun_tools</p>
-      <a href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noreferrer" data-i18n="github_repo">GitHub 仓库</a>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./images/128x128.png" alt="" width="20" height="20">
+        <span>fuyun_tools</span>
+      </div>
+      <nav class="footer-links" aria-label="资源">
+        <a href="https://github.com/zRq1351/fuyun_tools" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://gitee.com/zrq1351/fuyun_tools" target="_blank" rel="noopener">Gitee</a>
+        <a href="https://github.com/zRq1351/fuyun_tools/releases" target="_blank" rel="noopener" data-i18n="footer_releases">版本记录</a>
+        <a href="https://github.com/zRq1351/fuyun_tools/issues" target="_blank" rel="noopener" data-i18n="footer_issues">问题反馈</a>
+        <a href="https://www.bilibili.com/video/BV1bwBSBUE8k" target="_blank" rel="noopener" data-i18n="footer_video">演示视频</a>
+      </nav>
+      <p class="footer-copy">© <span id="year">2026</span> fuyun_tools · GPL-2.0</p>
     </div>
   </footer>
-
-  <button class="back-to-top" type="button" aria-label="回到顶部" data-i18n-aria-label="back_to_top_label">↑</button>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="关闭预览" data-i18n-aria-label="close_preview">×</button>
-    <img class="lightbox-image" src="" alt="">
-  </div>
 
   <script src="./main.js"></script>
 </body>
